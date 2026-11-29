@@ -143,15 +143,15 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'Media')
 MEDIA_URL = '/media/'
 
-# RESEND EMAIL CONFIGURATION
+# BREVO EMAIL CONFIGURATION
 
-EMAIL_BACKEND = "anymail.backends.resend.EmailBackend"
+EMAIL_BACKEND = "anymail.backends.brevo.EmailBackend"
 
 ANYMAIL = {
-    "RESEND_API_KEY": os.environ.get("RESEND_API_KEY"),
+    "BREVO_API_KEY": os.environ.get("BREVO_API_KEY"),
 }
 
-DEFAULT_FROM_EMAIL = "JD Elegance <onboarding@resend.dev>"
+DEFAULT_FROM_EMAIL = "JD Elegance <jegatheesh4065@gmail.com>"
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 # EMAIL_HOST_USER='jegatheesh4065@gmail.com'
 # EMAIL_HOST_PASSWORD='icwl owfm xqcm lnqw'
