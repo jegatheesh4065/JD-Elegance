@@ -8,18 +8,1317 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
     <script src="{% static 'js/bootstrap.min.js' %}"></script>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- <link rel="stylesheet" href="{% static 'css/style.css' %}"> -->
     <!-- <script src="{% static 'js/home.js' %}"></script>  -->
      {% block extra_css %}{% endblock %}
      <style>
-        header{
-            height: 200px;
-        }
-        a{
-            text-decoration: none;
-        }
-        
-     </style>
+
+/* =========================================
+   1. GLOBAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+header {
+    width: 100%;
+    height: 200px;
+    position: relative;
+    background: #fae2dd;
+    z-index: 1000;
+}
+
+
+/* =========================================
+   2. MAIN NAVBAR - DESKTOP
+========================================= */
+
+.navbar {
+    width: 100%;
+    height: 200px;
+    padding: 10px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    background: #fae2dd;
+    margin: 0;
+    z-index: 1000;
+}
+
+.navbar-brand img {
+    width: 150px;
+    height: auto;
+    display: block;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+}
+
+.navbar li {
+    display: flex;
+    flex-direction: row;
+    white-space: nowrap;
+}
+
+.navbar ul li a {
+    display: inline-block;
+    color: white;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.navbar ul li a:hover {
+    color: #b37d93 !important;
+    transform: translateY(-4px);
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar-nav a {
+    color: #805044;
+    font-size: 15px;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.navbar-toggler {
+    border: 1px solid #c98c85;
+    background: #fff5f2;
+}
+
+
+/* =========================================
+   3. SEARCH BAR
+========================================= */
+
+.serach-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-box {
+    width: 90%;
+    max-width: 650px;
+    height: 45px;
+
+    border: 1px solid #ddd;
+    border-radius: 25px;
+
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+
+    position: absolute;
+    top: 20px;
+    left: 45%;
+    transform: translateX(-50%);
+
+    background: white;
+    z-index: 1001;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+}
+
+.search-box input::placeholder {
+    color: #999;
+}
+
+.search-box button {
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.search-icon {
+    display: inline-block;
+    transform: scaleX(-1);
+}
+
+
+/* =========================================
+   4. LOGIN / WISHLIST / DELIVERY BUTTONS
+========================================= */
+
+.login-btn,
+.wishlist-btn,
+.delivery-btn,
+.my-orders-btn {
+    position: absolute;
+    top: 25px;
+
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: #fffaf8;
+    color: #b77b78;
+
+    border: 1px solid #d9aaa5;
+    border-radius: 30px;
+
+    box-shadow: 0 3px 10px rgba(190,130,120,0.12);
+
+    cursor: pointer;
+    transition: 0.3s ease;
+    z-index: 1005;
+    white-space: nowrap;
+}
+
+.login-btn {
+    right: 300px;
+    padding: 0 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.wishlist-btn {
+    right: 80px;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.delivery-btn {
+    right: 20px;
+    width: 55px;
+    font-size: 18px;
+}
+
+.my-orders-btn {
+    right: 180px;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-btn i,
+.wishlist-btn i,
+.delivery-btn i {
+    color: #b77b78;
+}
+
+.fa-truck {
+    color: #040404;
+    font-size: 25px;
+}
+
+.login-btn:hover,
+.wishlist-btn:hover,
+.delivery-btn:hover,
+.my-orders-btn:hover {
+    background: #d9aaa5;
+    color: white !important;
+    border-color: #d9aaa5;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(190,130,120,0.2);
+}
+
+.login-btn:hover i,
+.wishlist-btn:hover i,
+.delivery-btn:hover i {
+    color: white;
+}
+
+
+/* =========================================
+   5. WISHLIST COUNT
+========================================= */
+
+.wishlist-badge {
+    position: absolute;
+    top: -7px;
+    right: -5px;
+
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #c98283;
+    color: white;
+
+    border: 2px solid #fffaf8;
+    border-radius: 50%;
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   6. CUSTOMER PROFILE
+========================================= */
+
+.customer-profile {
+    position: absolute;
+    top: 25px;
+    right: 310px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 1005;
+}
+
+.profile-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+
+    padding: 0;
+
+    border: 2px solid #d9aaa5;
+    border-radius: 50%;
+
+    background: #fffaf8;
+    color: #b77b78;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    cursor: pointer;
+    font-size: 20px;
+
+    transition: 0.3s ease;
+}
+
+.profile-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.profile-icon:hover {
+    transform: translateY(-2px);
+    border-color: #b77b78;
+}
+
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 52px;
+    right: 0;
+
+    width: 250px;
+    max-width: calc(100vw - 30px);
+
+    padding: 15px;
+
+    background: #fffaf8;
+    border: 1px solid #ecd8d4;
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(117,75,72,0.15);
+    z-index: 9999;
+}
+
+.profile-dropdown.show {
+    display: block;
+}
+
+.profile-header {
+    padding: 12px 8px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 8px;
+}
+
+.profile-header h3 {
+    font-size: 15px;
+    color: #754b48;
+    overflow-wrap: anywhere;
+}
+
+.profile-header p {
+    font-size: 12px;
+    color: #888;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.profile-dropdown a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 10px;
+    color: #493533;
+    border-radius: 8px;
+}
+
+.profile-dropdown a:hover {
+    background: #fff0ed;
+}
+
+
+/* =========================================
+   7. WISHLIST PANEL
+========================================= */
+
+.wishlist-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+
+    width: 500px;
+    max-width: 100%;
+    height: 100vh;
+
+    background: white;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+
+    z-index: 10000;
+
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+}
+
+.wishlist-panel.active {
+    transform: translateX(0);
+}
+
+.wishlist-header {
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.wishlist-header h3 {
+    margin: 0;
+}
+
+.wishlist-header button {
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.wishlist-content {
+    padding: 20px;
+    height: calc(100vh - 80px);
+    overflow-y: auto;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(5px);
+
+    z-index: 9998;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================
+   8. WISHLIST PRODUCTS
+========================================= */
+
+.wishlist-product {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+
+    position: relative !important;
+
+    padding: 15px !important;
+    gap: 10px !important;
+
+    border-bottom: 1px solid #eee;
+}
+
+.wishlist-product > img {
+    width: 70px !important;
+    height: 70px !important;
+    object-fit: contain !important;
+    flex: 0 0 70px !important;
+}
+
+.wishlist-product-info {
+    flex: 1 1 calc(100% - 120px) !important;
+    width: auto !important;
+    min-width: 0 !important;
+}
+
+.wishlist-product-info h4 {
+    font-size: 15px;
+    margin: 0 0 8px;
+}
+
+.wishlist-product-info p {
+    margin: 0;
+    font-weight: bold;
+}
+
+.wishlist-product > .quantity-control {
+    display: flex !important;
+    flex: 0 0 auto !important;
+
+    align-items: center !important;
+    gap: 6px !important;
+
+    width: 100% !important;
+
+    margin-left: 80px !important;
+    margin-top: -5px !important;
+}
+
+.quantity-control span {
+    color: #666;
+    font-size: 13px;
+}
+
+.wishlist-product > .quantity-control > button {
+    display: inline-flex !important;
+
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 30px !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 1px solid #ddd !important;
+    border-radius: 5px !important;
+
+    background: white !important;
+    color: #333 !important;
+
+    font-size: 17px !important;
+    cursor: pointer !important;
+}
+
+.wishlist-product > .quantity-control > button:hover {
+    background: #ff2780 !important;
+    color: white !important;
+    border-color: #ff2780 !important;
+}
+
+.remove-wishlist {
+    position: absolute !important;
+    top: 15px !important;
+    right: 5px !important;
+
+    width: 28px !important;
+    height: 28px !important;
+
+    padding: 0 !important;
+
+    border: none !important;
+    background: transparent !important;
+
+    color: #999 !important;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.remove-wishlist:hover {
+    color: red !important;
+}
+
+
+/* =========================================
+   9. EMPTY WISHLIST
+========================================= */
+
+.empty-wishlist {
+    text-align: center;
+    margin-top: 100px;
+    color: #777;
+}
+
+.empty-wishlist .heart {
+    font-size: 60px;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+.continue-btn {
+    margin-top: 20px;
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #ff2780;
+    color: white;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   10. WISHLIST HEART BUTTON
+========================================= */
+
+.wishlist-add {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+    border: 1px solid #ddd;
+
+    background: white;
+    color: #222;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.wishlist-add:hover {
+    color: red;
+    transform: scale(1.08);
+}
+
+.wishlist-add.liked {
+    color: red;
+}
+
+.wishlist-add.active {
+    background: #fff5f5;
+}
+
+
+/* =========================================
+   11. WISHLIST FOOTER
+========================================= */
+
+.wishlist-footer {
+    padding: 18px 20px;
+    border-top: 1px solid #ddd;
+    background: white;
+
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+}
+
+.wishlist-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 15px;
+
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#wishlistTotal {
+    color: #ff2780;
+    font-size: 20px;
+}
+
+.proceed-buy-btn {
+    width: 100%;
+    padding: 14px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #ff2780;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.proceed-buy-btn:hover {
+    background: #e91e70;
+}
+
+
+/* =========================================
+   12. FOOTER
+========================================= */
+
+.jd-footer {
+    background: linear-gradient(135deg, #fff8f5, #f8e5df);
+    padding: 65px 7% 0;
+    margin-top: auto;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.jd-footer-top {
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr 1fr;
+    gap: 55px;
+
+    padding-bottom: 55px;
+}
+
+.jd-footer-brand img {
+    width: 135px;
+    height: 105px;
+
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+.jd-footer-brand h2 {
+    color: #714d48;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 400;
+    margin: 15px 0 10px;
+}
+
+.jd-footer-brand p {
+    color: #987b73;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 270px;
+}
+
+.jd-footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.jd-footer-social a {
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid #d7aaa0;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #90665d;
+    transition: 0.3s ease;
+}
+
+.jd-footer-social a:hover {
+    background: #a87970;
+    color: white;
+    transform: translateY(-4px);
+}
+
+.jd-footer-links h3 {
+    color: #79564e;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 20px 0 25px;
+    font-weight: 700;
+}
+
+.jd-footer-links a {
+    display: block;
+    width: fit-content;
+
+    color: #987c74;
+    font-size: 13px;
+
+    margin-bottom: 17px;
+    transition: 0.3s ease;
+}
+
+.jd-footer-links a:hover {
+    color: #b47770;
+    transform: translateX(5px);
+}
+
+
+/* =========================================
+   13. FOOTER NEWSLETTER
+========================================= */
+
+.jd-footer-newsletter {
+    max-width: 1250px;
+    margin: auto;
+
+    padding: 30px 35px;
+
+    border-top: 1px solid #e7c9c1;
+    border-bottom: 1px solid #e7c9c1;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.jd-footer-newsletter span {
+    color: #b17e73;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.jd-footer-newsletter h2 {
+    font-family: Georgia, serif;
+    color: #714d48;
+    font-size: 23px;
+    font-weight: 400;
+    margin: 9px 0;
+}
+
+.jd-footer-newsletter p {
+    color: #987b73;
+    font-size: 12px;
+    margin: 0;
+}
+
+.jd-footer-shop-btn {
+    background: #a87970;
+    color: white;
+
+    padding: 14px 25px;
+
+    font-size: 11px;
+    letter-spacing: 1.5px;
+
+    transition: 0.3s;
+}
+
+.jd-footer-shop-btn:hover {
+    background: #80574f;
+    color: white;
+}
+
+
+/* =========================================
+   14. FOOTER BOTTOM
+========================================= */
+
+.jd-footer-bottom {
+    max-width: 1250px;
+    margin: auto;
+
+    padding: 22px 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.jd-footer-bottom p {
+    color: #987b73;
+    font-size: 11px;
+    margin: 0;
+}
+
+.jd-footer-bottom span {
+    color: #c47d7d;
+}
+
+
+/* =========================================
+   15. TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        padding: 10px 15px;
+    }
+
+    .navbar-nav {
+        gap: 15px;
+    }
+
+    .navbar-nav a {
+        font-size: 14px;
+    }
+
+}
+
+
+/* =========================================
+   16. MOBILE NAVBAR FIX
+========================================= */
+
+@media (max-width: 991px) {
+
+    /* HEADER */
+
+    header {
+        height: auto !important;
+        min-height: auto !important;
+
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        align-items: center;
+        gap: 10px;
+
+        padding: 0 0 15px;
+
+        background: #fae2dd;
+        position: relative;
+        overflow: visible;
+    }
+
+    /* NAVBAR */
+
+    header nav.navbar {
+        grid-column: 1 / -1;
+
+        width: 100%;
+        height: auto !important;
+        min-height: 95px;
+
+        padding: 10px 15px;
+
+        display: block;
+        position: relative;
+
+        background: #fae2dd;
+        margin: 0;
+    }
+
+    header nav .container-fluid {
+        display: flex;
+        flex-wrap: wrap;
+
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 0;
+    }
+
+    /* LOGO */
+
+    header .navbar-brand {
+        margin: 0;
+        padding: 0;
+    }
+
+    header .navbar-brand img {
+        width: 120px;
+        height: auto;
+        display: block;
+    }
+
+    /* HAMBURGER */
+
+    header .navbar-toggler {
+        display: block;
+        margin-left: auto;
+
+        padding: 8px 12px;
+
+        border: 1px solid #c98c85;
+        border-radius: 8px;
+
+        background: #fff5f2;
+    }
+
+    /* IMPORTANT: RESET DESKTOP ABSOLUTE MENU */
+
+    header nav.navbar ul.navbar-nav {
+        position: static !important;
+
+        top: auto !important;
+        left: auto !important;
+
+        transform: none !important;
+
+        display: flex;
+        flex-direction: column;
+
+        align-items: stretch;
+        gap: 0;
+
+        width: 100%;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        white-space: normal;
+    }
+
+    /* BOOTSTRAP COLLAPSE */
+
+    header .navbar-collapse {
+        flex-basis: 100%;
+        width: 100%;
+
+        position: static !important;
+
+        margin-top: 12px;
+    }
+
+    header .navbar-collapse.show {
+        background: #fff5f2;
+
+        padding: 10px 15px;
+
+        border: 1px solid #e8c3b9;
+        border-radius: 12px;
+    }
+
+    /* CATEGORY LINKS */
+
+    header .navbar-nav .nav-item {
+        display: block;
+        width: 100%;
+
+        text-align: center;
+
+        border-bottom: 1px solid #f0dcd7;
+    }
+
+    header .navbar-nav .nav-item:last-child {
+        border-bottom: none;
+    }
+
+    header .navbar-nav .nav-item a {
+        display: block;
+
+        width: 100%;
+        padding: 12px;
+
+        color: #805044;
+        font-size: 15px;
+
+        transform: none !important;
+    }
+
+    header .navbar-nav .nav-item a:hover {
+        background: #f8e5df;
+        color: #b37d93 !important;
+    }
+
+
+    /* SEARCH BAR */
+
+    .serach-login {
+        grid-column: 1 / -1;
+
+        position: relative !important;
+
+        width: 92%;
+        margin: 5px auto;
+
+        display: block;
+    }
+
+    .search-box {
+        position: relative !important;
+
+        top: auto !important;
+        left: auto !important;
+
+        transform: none !important;
+
+        width: 100%;
+        max-width: none;
+
+        height: 45px;
+        margin: 0;
+
+        display: flex;
+        background: white;
+    }
+
+    .search-box input {
+        width: 100%;
+        min-width: 0;
+    }
+
+
+    /* PROFILE */
+
+    .customer-profile {
+        grid-column: 1;
+
+        position: relative !important;
+
+        top: auto !important;
+        right: auto !important;
+
+        justify-self: center;
+
+        margin: 4px;
+    }
+
+    .customer-profile .profile-dropdown {
+        position: absolute !important;
+
+        top: 52px !important;
+        right: 0 !important;
+
+        z-index: 99999;
+    }
+
+
+    /* LOGIN */
+
+    .login-btn {
+        grid-column: 1;
+
+        position: relative !important;
+
+        top: auto !important;
+        right: auto !important;
+
+        justify-self: center;
+
+        width: 90%;
+        margin: 4px;
+
+        padding: 0 12px;
+    }
+
+
+    /* WISHLIST */
+
+    .wishlist-btn {
+        grid-column: 2;
+
+        position: relative !important;
+
+        top: auto !important;
+        right: auto !important;
+
+        justify-self: center;
+
+        width: 90%;
+        margin: 4px;
+    }
+
+
+    /* DELIVERY */
+
+    .delivery-btn {
+        grid-column: 1;
+
+        position: relative !important;
+
+        top: auto !important;
+        right: auto !important;
+
+        justify-self: center;
+
+        width: 90%;
+        margin: 4px;
+    }
+
+
+    /* MY ORDERS */
+
+    .my-orders-btn {
+        grid-column: 2;
+
+        position: relative !important;
+
+        top: auto !important;
+        right: auto !important;
+
+        justify-self: center;
+
+        width: 90%;
+        margin: 4px;
+    }
+
+
+    /* BUTTON ALIGNMENT */
+
+    .login-btn,
+    .wishlist-btn,
+    .delivery-btn,
+    .my-orders-btn {
+        min-height: 42px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 13px;
+    }
+
+    /* REMOVE DESKTOP TRANSFORM */
+
+    .login-btn:hover,
+    .wishlist-btn:hover,
+    .delivery-btn:hover,
+    .my-orders-btn:hover {
+        transform: none;
+    }
+
+
+    /* WISHLIST PANEL */
+
+    .wishlist-panel {
+        position: fixed !important;
+
+        top: 0;
+        right: 0;
+
+        width: 90%;
+        max-width: 500px;
+        height: 100vh;
+
+        z-index: 10000;
+    }
+
+    .overlay {
+        position: fixed !important;
+        z-index: 9998;
+    }
+
+
+    /* FOOTER */
+
+    .jd-footer-top {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+}
+
+
+/* =========================================
+   17. SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    header .navbar-brand img {
+        width: 110px;
+    }
+
+    header nav.navbar {
+        min-height: 90px;
+        padding: 10px 12px;
+    }
+
+    .serach-login {
+        width: 94%;
+    }
+
+    .search-box {
+        height: 43px;
+    }
+
+    .login-btn,
+    .wishlist-btn,
+    .delivery-btn,
+    .my-orders-btn {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .wishlist-panel {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* FOOTER */
+
+    .jd-footer {
+        padding: 40px 6% 0;
+    }
+
+    .jd-footer-top {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px 15px;
+    }
+
+    .jd-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .jd-footer-newsletter {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px 0;
+    }
+
+    .jd-footer-newsletter h2 {
+        font-size: 20px;
+    }
+
+    .jd-footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+</style>
 </head>
 <body>
    <header>

@@ -12,7 +12,7 @@ urlpatterns = [
     path('order-details/<int:order_id>/',order_details,name='order_details'),
     path("dashboard/",dashboard,name="dashboard"),
     path("admin-login/",admin_login,name="admin_login"),
-    path("admin-profile/", admin_profile, name="admin_profile"),
+    # path("admin-profile/", admin_profile, name="admin_profile"),
     path("admin-logout/", admin_logout, name="admin_logout"),
     path("categories/", categories, name="categories"),
     path("category/<int:category_id>/",category_products,name="category_products"),
@@ -56,8 +56,8 @@ path(
     auth_views.PasswordResetView.as_view(
         form_class=AdminPasswordResetForm,
         template_name="admin_password_reset.html",
-        email_template_name="password_reset_email.txt",
-        html_email_template_name="password_reset_email.html",
+        email_template_name="admin_password_reset_email.txt",
+        html_email_template_name="admin_password_reset_email.html",
         success_url=reverse_lazy("admin_password_reset_done")
     ),
     name="admin_password_reset"
@@ -71,6 +71,22 @@ path(
     name="admin_password_reset_done"
 ),
 
+path(
+    "admin-reset/<uidb64>/<token>/",
+    auth_views.PasswordResetConfirmView.as_view(
+        template_name="admin_password_reset_confirm.html",
+        success_url=reverse_lazy("admin_password_reset_complete")
+    ),
+    name="admin_password_reset_confirm"
+),
+
+path(
+    "admin-reset/complete/",
+    auth_views.PasswordResetCompleteView.as_view(
+        template_name="admin_password_reset_complete.html"
+    ),
+    name="admin_password_reset_complete"
+),
 path("restock/",restock_page,name="restock_page"),
 path("restock/update/",restock_product,name="restock_product"),
 path('skin/', skin, name='skin'),
@@ -87,13 +103,12 @@ path("track-order/",track_order,name="track_order"),
 path("my-orders/",my_orders,name="my-orders"),
 path('login/', customer_login, name='customer_login'),
 path('search/',search_products,name='search_products'),
-path('login/', customer_login, name='customer_login'),
 path('profile/',customer_profile, name='customer_profile'),
 path('logout/', customer_logout, name='customer_logout'),
 path('customer-dashboard/',customer_dashboard,name='customer_dashboard'),
 path('edit-profile/',edit_profile,name='edit_profile'),
 path('track-latest-order/',track_latest_order,name='track_latest_order'),
-path( "order-details/<int:order_id>/", order_details, name="order_details" ), 
+# path( "order-details/<int:order_id>/", order_details, name="order_details" ), 
 path( "cancel-order/<int:order_id>/", cancel_order, name="cancel_order" ),
 path("bridal-bundle/",bridal_bundle,name="bridal_bundle"),
 path('all-offers/', all_offers, name='all_offers'),
