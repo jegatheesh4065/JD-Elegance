@@ -1,5 +1,7 @@
 from django import forms
 from .models import *
+from django.contrib.auth.forms import PasswordResetForm
+
 
 class CheckoutForm(forms.Form):
 
@@ -267,3 +269,27 @@ class CouponForm(forms.ModelForm):
             )
 
         return cleaned_data
+
+
+
+
+class CustomerPasswordResetForm(PasswordResetForm):
+
+    def get_users(self, email):
+
+        users = super().get_users(email)
+
+        return (
+            user for user in users
+            if not user.is_staff and not user.is_superuser
+        )
+
+class AdminPasswordResetForm(PasswordResetForm):
+
+    def get_users(self, email):
+        users = super().get_users(email)
+
+        return (
+            user for user in users
+            if user.is_staff or user.is_superuser
+        )

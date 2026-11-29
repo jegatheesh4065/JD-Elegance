@@ -19,9 +19,12 @@ urlpatterns = [
     path("add-category/", add_category, name="add_category"),
     path("edit-category/<int:category_id>/", edit_category, name="edit_category"),
     path("delete-category/<int:category_id>/", delete_category, name="delete_category"),
-    path(
+    # CUSTOMER FORGOT PASSWORD
+
+path(
     "forgot-password/",
     auth_views.PasswordResetView.as_view(
+        form_class=CustomerPasswordResetForm,
         template_name="password_reset.html",
         email_template_name="password_reset_email.txt",
         html_email_template_name="password_reset_email.html",
@@ -29,16 +32,45 @@ urlpatterns = [
     ),
     name="password_reset"
 ),
-    path("forgot-password/done/",auth_views.PasswordResetDoneView.as_view(template_name="password_reset_done.html"
-        ),name="password_reset_done"
+
+path(
+    "forgot-password/done/",
+    auth_views.PasswordResetDoneView.as_view(
+        template_name="password_reset_done.html"
     ),
+    name="password_reset_done"
+),
 
 path(
     "reset/<uidb64>/<token>/",
     auth_views.PasswordResetConfirmView.as_view(
         template_name="password_reset_confirm.html",
-        success_url=reverse_lazy("password_reset_done")
-    ),name="password_reset_confirm"),
+        success_url=reverse_lazy("password_reset_complete")
+    ),
+    name="password_reset_confirm"
+),
+# ADMIN FORGOT PASSWORD
+
+path(
+    "admin-forgot-password/",
+    auth_views.PasswordResetView.as_view(
+        form_class=AdminPasswordResetForm,
+        template_name="admin_password_reset.html",
+        email_template_name="password_reset_email.txt",
+        html_email_template_name="password_reset_email.html",
+        success_url=reverse_lazy("admin_password_reset_done")
+    ),
+    name="admin_password_reset"
+),
+
+path(
+    "admin-forgot-password/done/",
+    auth_views.PasswordResetDoneView.as_view(
+        template_name="admin_password_reset_done.html"
+    ),
+    name="admin_password_reset_done"
+),
+
 path("restock/",restock_page,name="restock_page"),
 path("restock/update/",restock_product,name="restock_product"),
 path('skin/', skin, name='skin'),
