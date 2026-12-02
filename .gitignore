@@ -13,6 +13,7 @@ env/
 
 # Environment Variables
 .env
+*.env
 
 # IDE
 .vscode/
